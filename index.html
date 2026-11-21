@@ -161,7 +161,18 @@
         <span class="absolute bottom-24 left-[14%] text-pink-100 text-2xl animate-twinkle" style="animation-delay:1.9s">♡</span>
     </div>
 
-    <!-- Top navigation removed as requested. -->
+    <!-- Compact brand + social bar (no page navigation links) -->
+    <header class="relative z-20 px-4 pt-4">
+        <div class="max-w-6xl mx-auto glass-card rounded-2xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <a href="#" onclick="navigateTo('home'); return false;" class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 tracking-tight">mitya.xo <span class="text-pink-500">♡</span></a>
+            <nav aria-label="Social media" class="flex flex-wrap items-center justify-center gap-2">
+                <a href="https://www.instagram.com/mitya.xo/" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-pink-50 transition"><i class="fa-brands fa-instagram text-pink-600 mr-1"></i> Instagram</a>
+                <a href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-indigo-50 transition"><i class="fa-brands fa-threads text-indigo-600 mr-1"></i> Threads</a>
+                <a href="https://www.tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-pink-50 transition"><i class="fa-brands fa-tiktok text-pink-600 mr-1"></i> TikTok</a>
+                <a href="https://youtube.com/@mityaxo?si=iIzswBEnWla0LBdD" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-red-50 transition"><i class="fa-brands fa-youtube text-red-600 mr-1"></i> YouTube</a>
+            </nav>
+        </div>
+    </header>
 
     <!-- MAIN CONTENT WRAPPER -->
     <main class="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10 space-y-12">
@@ -474,6 +485,7 @@
                             <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Threads / IG Username *</label><input id="fp-handle" required type="text" placeholder="@yourname" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></div>
                             <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Server *</label><select id="fp-server" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950"><option>Asia</option><option>America</option><option>Europe</option><option>TW / HK / MO</option></select></div>
                         </div>
+                        <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Your TikTok Username (optional)</label><input id="fp-tiktok" type="text" placeholder="@yourtiktok" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></div>
                         <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Service Requested *</label><select id="fp-service" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950"><option>Exploration</option><option>Primogem Farming</option><option>Archon Quest (AQ)</option><option>World Quest (WQ)</option><option>Exploration + Primogem Farming</option><option>Multiple services (explain below)</option></select></div>
                         <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Details / Notes *</label><textarea id="fp-details" required rows="3" placeholder="Tell me which area, quest, or goal you need help with..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></textarea></div>
                         <label class="flex items-start gap-2 text-xs font-bold text-indigo-950"><input type="checkbox" required class="mt-0.5 accent-indigo-600"><span>I understand this is a free service with limited slots, and I agree to be patient and respectful. Rush requests are not accepted.</span></label>
@@ -567,6 +579,10 @@
                                     <option value="TW / HK / MO">TW / HK / MO</option>
                                 </select>
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Your TikTok Username (optional)</label>
+                            <input type="text" id="g-tiktok" placeholder="@yourtiktok" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-indigo-500 outline-none">
                         </div>
 
                         <div>
@@ -692,6 +708,10 @@
                                 <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Display Name *</label>
                                 <input type="text" id="r-display" required placeholder="Your display name" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-pink-500 outline-none">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Your TikTok Username (optional)</label>
+                            <input type="text" id="r-tiktok" placeholder="@yourtiktok" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-pink-500 outline-none">
                         </div>
 
                         <div>
@@ -1257,12 +1277,14 @@
         function handleFreePilotSubmit(e) {
             e.preventDefault();
             const handle = document.getElementById('fp-handle').value.trim();
+            const tiktok = document.getElementById('fp-tiktok').value.trim() || 'Not provided';
             const server = document.getElementById('fp-server').value;
             const service = document.getElementById('fp-service').value;
             const details = document.getElementById('fp-details').value.trim();
             latestFormattedSlip =
 `♡ FREE GENSHIN PILOT REQUEST (mitya.xo) ♡
 • Threads / IG: ${handle}
+• Customer TikTok: ${tiktok}
 • Server: ${server}
 • Service: ${service}
 • Details: ${details}
@@ -1276,6 +1298,7 @@
         function handleGenshinSubmit(e) {
             e.preventDefault();
             const handle = document.getElementById('g-handle').value.trim();
+            const tiktok = document.getElementById('g-tiktok').value.trim() || 'Not provided';
             const server = document.getElementById('g-server').value;
             const questType = document.getElementById('g-quest-type').value;
             const details = document.getElementById('g-details').value.trim();
@@ -1283,6 +1306,7 @@
             latestFormattedSlip =
 `✦ GENSHIN PILOT INQUIRY (mitya.xo) ✦
 • Threads/IG: ${handle}
+• Customer TikTok: ${tiktok}
 • Server: ${server} (Malaysian Player 🇲🇾)
 • Quest Type: ${questType}
 • Quest Details: ${details}
@@ -1296,6 +1320,7 @@
         function handleRobuxSubmit(e) {
             e.preventDefault();
             const username = document.getElementById('r-username').value.trim();
+            const tiktok = document.getElementById('r-tiktok').value.trim() || 'Not provided';
             const display = document.getElementById('r-display').value.trim();
             const pkg = robuxPackages[selectedRobuxIndex];
             const link = document.getElementById('r-profile-link').value.trim();
@@ -1303,6 +1328,7 @@
             latestFormattedSlip =
 `✦ ROBUX ORDER FORM — VIA USERNAME (mitya.xo) ✦
 • Roblox Username: ${username}
+• Customer TikTok: ${tiktok}
 • Display Name: ${display}
 • Amount of Robux: ${pkg.robux} (${pkg.price})
 • Roblox Profile Link: ${link}
