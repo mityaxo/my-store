@@ -161,62 +161,7 @@
         <span class="absolute bottom-24 left-[14%] text-pink-100 text-2xl animate-twinkle" style="animation-delay:1.9s">♡</span>
     </div>
 
-    <!-- STICKY TOP NAVBAR -->
-    <header class="sticky top-0 z-40 pt-3 px-3 sm:px-6 max-w-6xl mx-auto">
-        <nav class="glass-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            <!-- Brand Logo -->
-            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2 group focus:outline-none">
-                <div class="relative w-9 h-9 rounded-full bg-gradient-to-br from-indigo-100 to-indigo-200 border-2 border-indigo-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-                    <!-- Crown SVG -->
-                    <svg class="w-5 h-5 text-indigo-600" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                    </svg>
-                    <span class="absolute -top-1 -right-1 text-[10px] text-pink-500">♡</span>
-                </div>
-                <span class="font-display font-bold text-xl sm:text-2xl text-indigo-950 tracking-tight">mitya.xo</span>
-            </button>
-
-            <!-- Center Navigation Links -->
-            <div class="hidden md:flex items-center gap-1.5">
-                <button type="button" onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-bold text-indigo-950 bg-indigo-100/90 hover:bg-indigo-200/80 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-house text-indigo-600 text-xs"></i> Home
-                </button>
-                <button type="button" onclick="navigateTo('genshin')" id="nav-genshin" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-bold text-indigo-900 hover:bg-indigo-100/80 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-star text-indigo-500 text-xs"></i> Genshin Pilot
-                </button>
-                <button type="button" onclick="navigateTo('robux')" id="nav-robux" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-bold text-indigo-900 hover:bg-indigo-100/80 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-cube text-indigo-500 text-xs"></i> Roblox Robux
-                </button>
-                <button type="button" onclick="scrollToShared('testimonials-section')" class="px-3.5 py-1.5 rounded-full text-sm font-bold text-indigo-900 hover:bg-indigo-100/80 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-heart text-pink-500 text-xs"></i> Testimonials
-                </button>
-                <button type="button" onclick="scrollToShared('faq-section')" class="px-3.5 py-1.5 rounded-full text-sm font-bold text-indigo-900 hover:bg-indigo-100/80 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-question text-indigo-500 text-xs"></i> FAQ
-                </button>
-            </div>
-
-            <!-- Right Threads Contact Buttons -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <a href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="btn-lavender px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5">
-                    <i class="fa-brands fa-threads"></i>
-                    <span>Contact Us</span>
-                </a>
-                <a href="https://www.threads.com/@lilacmitya.exe" target="_blank" rel="noopener noreferrer" title="Backup / Alt Threads (@lilacmitya.exe)" class="btn-pink px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1">
-                    <span>Alt</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </a>
-            </div>
-        </nav>
-
-        <!-- Mobile Quick Nav Bar -->
-        <div class="flex md:hidden items-center justify-center gap-1.5 mt-2 overflow-x-auto pb-1">
-            <button type="button" onclick="navigateTo('home')" class="glass-pill px-3 py-1 rounded-full text-xs font-bold text-indigo-950 whitespace-nowrap">Home</button>
-            <button type="button" onclick="navigateTo('genshin')" class="glass-pill px-3 py-1 rounded-full text-xs font-bold text-indigo-950 whitespace-nowrap">✦ Genshin Pilot</button>
-            <button type="button" onclick="navigateTo('robux')" class="glass-pill px-3 py-1 rounded-full text-xs font-bold text-indigo-950 whitespace-nowrap">◼ Robux Shop</button>
-            <button type="button" onclick="scrollToShared('testimonials-section')" class="glass-pill px-3 py-1 rounded-full text-xs font-bold text-indigo-950 whitespace-nowrap">Reviews</button>
-            <button type="button" onclick="scrollToShared('faq-section')" class="glass-pill px-3 py-1 rounded-full text-xs font-bold text-indigo-950 whitespace-nowrap">FAQ</button>
-        </div>
-    </header>
+    <!-- Top navigation removed as requested. -->
 
     <!-- MAIN CONTENT WRAPPER -->
     <main class="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10 space-y-12">
@@ -519,18 +464,19 @@
                     <div class="glass-subcard rounded-2xl p-4 text-center"><div class="text-2xl">✨</div><p class="font-display font-bold text-indigo-950">AQ / WQ</p><p class="text-xs text-indigo-800">Archon Quests and World Quests</p></div>
                 </div>
                 <div class="glass-subcard rounded-2xl p-4 text-xs sm:text-sm text-indigo-950 font-semibold space-y-1">
-                    <p>♡ Free for now — no payment is needed.</p><p>♡ Please allow a reasonable amount of time; rush requests are not accepted.</p><p>♡ Please never share your account password. We can discuss a safe way to arrange the service.</p>
+                    <p>♡ Free for now — no payment is needed.</p><p>♡ Please allow a reasonable amount of time; rush requests are not accepted.</p><p>♡ Please be kind and patient with me, as this service is free and I'm not being paid. I'm doing my best to help everyone ♡</p>
                 </div>
                 <div class="max-w-2xl mx-auto glass-subcard rounded-3xl p-5 sm:p-7 space-y-4">
                     <div class="text-center"><h3 class="font-display text-xl sm:text-2xl font-bold text-indigo-950">✦ Free Pilot Request Form ✦</h3><p class="text-xs text-indigo-800 font-semibold">Fill this in to create a request message for my Threads DM.</p></div>
                     <form id="free-pilot-form" onsubmit="handleFreePilotSubmit(event)" class="space-y-3">
+                        <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-pink-50 border border-pink-200 px-3 py-2 text-xs font-extrabold text-pink-700 hover:bg-pink-100 transition"><i class="fa-brands fa-tiktok"></i> Follow / contact on TikTok: @mitya.xo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Threads / IG Username *</label><input id="fp-handle" required type="text" placeholder="@yourname" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></div>
                             <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Server *</label><select id="fp-server" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950"><option>Asia</option><option>America</option><option>Europe</option><option>TW / HK / MO</option></select></div>
                         </div>
                         <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Service Requested *</label><select id="fp-service" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950"><option>Exploration</option><option>Primogem Farming</option><option>Archon Quest (AQ)</option><option>World Quest (WQ)</option><option>Exploration + Primogem Farming</option><option>Multiple services (explain below)</option></select></div>
                         <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Details / Notes *</label><textarea id="fp-details" required rows="3" placeholder="Tell me which area, quest, or goal you need help with..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></textarea></div>
-                        <label class="flex items-start gap-2 text-xs font-bold text-indigo-950"><input type="checkbox" required class="mt-0.5 accent-indigo-600"><span>I understand this is a free service with limited slots and that rush requests may not be accepted.</span></label>
+                        <label class="flex items-start gap-2 text-xs font-bold text-indigo-950"><input type="checkbox" required class="mt-0.5 accent-indigo-600"><span>I understand this is a free service with limited slots, and I agree to be patient and respectful. Rush requests are not accepted.</span></label>
                         <button type="submit" class="w-full btn-pink py-3 rounded-2xl font-display font-bold">Generate Free Pilot Request & Copy ♡</button>
                     </form>
                 </div>
@@ -606,6 +552,7 @@
                     </div>
 
                     <form id="genshin-inquiry-form" onsubmit="handleGenshinSubmit(event)" class="space-y-4">
+                        <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-pink-50 border border-pink-200 px-3 py-2 text-xs font-extrabold text-pink-700 hover:bg-pink-100 transition"><i class="fa-brands fa-tiktok"></i> Follow / contact on TikTok: @mitya.xo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Threads / IG Username *</label>
@@ -735,6 +682,7 @@
                     </div>
 
                     <form id="robux-order-form" onsubmit="handleRobuxSubmit(event)" class="space-y-4">
+                        <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-pink-50 border border-pink-200 px-3 py-2 text-xs font-extrabold text-pink-700 hover:bg-pink-100 transition"><i class="fa-brands fa-tiktok"></i> Follow / contact on TikTok: @mitya.xo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Roblox Username *</label>
@@ -818,7 +766,7 @@
                 </div>
                 <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
                     <span class="text-indigo-500 font-bold text-base">✩</span>
-                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Hide sensitive personal details (email address & verification codes) in screenshots.</p>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Please double-check your server, username, and requested service before submitting your form.</p>
                 </div>
                 <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
                     <span class="text-pink-500 font-bold text-base">✩</span>
@@ -826,7 +774,7 @@
                 </div>
                 <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
                     <span class="text-indigo-500 font-bold text-base">✩</span>
-                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Please be patient since I'm still new to piloting! Thank you for supporting my small shop ♡</p>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Please be patient and kind — I'm still learning, and this free service is unpaid. Thank you for supporting my small shop ♡</p>
                 </div>
             </div>
         </section>
@@ -1319,7 +1267,8 @@
 • Service: ${service}
 • Details: ${details}
 • Payment: FREE — no payment required.
-• Note: I understand slots are limited and rush requests may not be accepted.`;
+• TikTok: https://tiktok.com/@mitya.xo
+• Note: I understand slots are limited and rush requests may not be accepted. I will be patient and respectful.`;
             copyTextSafe(latestFormattedSlip);
             openOrderSlipModal(latestFormattedSlip);
         }
@@ -1337,6 +1286,7 @@
 • Server: ${server} (Malaysian Player 🇲🇾)
 • Quest Type: ${questType}
 • Quest Details: ${details}
+• TikTok: https://tiktok.com/@mitya.xo
 • Terms Confirmed: Upfront payment ready & no Abyss/artifact/material/domain farming.`;
 
             copyTextSafe(latestFormattedSlip);
@@ -1356,6 +1306,7 @@
 • Display Name: ${display}
 • Amount of Robux: ${pkg.robux} (${pkg.price})
 • Roblox Profile Link: ${link}
+• TikTok: https://tiktok.com/@mitya.xo
 • Screenshot Proof (3): Ready (18-20 Age Eligibility, Email 2SV, Daily Robux Limit — sensitive info hidden)`;
 
             copyTextSafe(latestFormattedSlip);
