@@ -467,7 +467,7 @@
                 <div class="text-center space-y-2">
                     <div class="inline-block bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white px-6 py-2 rounded-full font-display font-bold text-xl sm:text-2xl border-2 border-white shadow-lg">♡ FREE PILOT SERVICE ♡</div>
                     <p class="text-sm sm:text-base font-bold text-indigo-950">I'm currently offering a few Genshin pilot slots for free while I build experience and collect vouches. No payment required!</p>
-                    <div class="inline-flex items-center gap-2 bg-pink-100 border-2 border-pink-300 text-pink-700 rounded-full px-4 py-2 text-sm font-extrabold"><i class="fa-solid fa-unlock"></i> OPEN NOW · 3 SLOTS AVAILABLE</div>
+                    <div class="inline-flex items-center gap-2 bg-pink-100 border-2 border-pink-300 text-pink-700 rounded-full px-4 py-2 text-sm font-extrabold"><i class="fa-solid fa-unlock"></i> OPEN NOW · 0/5 SLOTS</div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="glass-subcard rounded-2xl p-4 text-center"><div class="text-2xl">🗺️</div><p class="font-display font-bold text-indigo-950">Exploration</p><p class="text-xs text-indigo-800">Explore areas and help with map progress</p></div>
@@ -898,7 +898,7 @@
                         <i id="faq-icon-0" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
                     </button>
                     <div id="faq-body-0" class="px-5 pb-4 text-xs sm:text-sm text-indigo-900 font-semibold leading-relaxed border-t border-indigo-100 pt-3">
-                        Click <strong>Order Genshin Pilot</strong> or <strong>Order Robux</strong> to fill out the inquiry/order form. Once submitted, your formatted order slip is automatically copied—just paste and send it via DM on my Main Threads (<a href="https://www.threads.com/@mitya.xo" target="_blank" class="text-indigo-600 underline font-bold">@mitya.xo</a>) or Alt Threads (<a href="https://www.threads.com/@lilacmitya.exe" target="_blank" class="text-pink-600 underline font-bold">@lilacmitya</a>) along with your payment/screenshots!
+                        Click <strong>Order Genshin Pilot</strong> or <strong>Order Robux</strong> to fill out the inquiry/order form. Once submitted, your formatted order slip is automatically copied—just paste and send it via DM on my Main Threads (<a href="https://www.threads.com/@mitya.xo" target="_blank" class="text-indigo-600 underline font-bold">@mitya.xo</a>) or TikTok (<a href="https://www.tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="text-pink-600 underline font-bold">@mitya.xo</a>) along with your payment/screenshots!
                     </div>
                 </div>
 
@@ -1054,7 +1054,7 @@
                 <button type="button" onclick="closeOrderSlipModal()" class="w-8 h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
 
-            <p class="text-xs sm:text-sm text-indigo-900 font-semibold">
+            <p id="order-slip-instructions" class="text-xs sm:text-sm text-indigo-900 font-semibold">
                 Your formatted order details have been copied to your clipboard! Open one of my Threads profiles below, tap <strong>Message</strong>, then paste your copied order slip and send it (don't forget any required screenshots!):
             </p>
 
@@ -1065,9 +1065,9 @@
                     <i class="fa-brands fa-threads"></i>
                     <span>Open Main (@mitya.xo)</span>
                 </a>
-                <a href="https://www.threads.com/@lilacmitya.exe" target="_blank" rel="noopener noreferrer" class="flex-1 btn-pink py-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-threads"></i>
-                    <span>DM Alt (@lilacmitya.exe)</span>
+                <a id="order-slip-alt-contact" href="https://www.threads.com/@lilacmitya.exe" target="_blank" rel="noopener noreferrer" class="flex-1 btn-pink py-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2">
+                    <i id="order-slip-alt-icon" class="fa-brands fa-threads"></i>
+                    <span id="order-slip-alt-label">DM Alt (@lilacmitya.exe)</span>
                 </a>
             </div>
 
@@ -1284,7 +1284,7 @@
 • TikTok: https://tiktok.com/@mitya.xo
 • Note: I understand slots are limited and rush requests may not be accepted. I will be patient and respectful.`;
             copyTextSafe(latestFormattedSlip);
-            openOrderSlipModal(latestFormattedSlip);
+            openOrderSlipModal(latestFormattedSlip, 'tiktok');
         }
 
         function handleGenshinSubmit(e) {
@@ -1344,10 +1344,29 @@
             document.body.removeChild(ta);
         }
 
-        function openOrderSlipModal(slipText) {
+        function openOrderSlipModal(slipText, contactType = 'threads') {
             document.getElementById('order-slip-preview').textContent = slipText;
+
+            const instructions = document.getElementById('order-slip-instructions');
+            const altContact = document.getElementById('order-slip-alt-contact');
+            const altIcon = document.getElementById('order-slip-alt-icon');
+            const altLabel = document.getElementById('order-slip-alt-label');
+
+            if (contactType === 'tiktok') {
+                instructions.innerHTML = 'Your free pilot request has been copied to your clipboard! Open my TikTok profile, tap <strong>Message</strong>, then paste your copied request and send it ♡';
+                altContact.href = 'https://www.tiktok.com/@mitya.xo';
+                altIcon.className = 'fa-brands fa-tiktok';
+                altLabel.textContent = 'Message on TikTok (@mitya.xo)';
+                showToast('Free Pilot Request Copied! ♡', 'Open my TikTok profile, tap Message, and paste your request.');
+            } else {
+                instructions.innerHTML = 'Your formatted order details have been copied to your clipboard! Open my TikTok profile, tap <strong>Message</strong>, then paste your copied order slip and send it (don\'t forget any required screenshots!). You can also use my Main Threads profile:';
+                altContact.href = 'https://www.tiktok.com/@mitya.xo';
+                altIcon.className = 'fa-brands fa-tiktok';
+                altLabel.textContent = 'Message on TikTok (@mitya.xo)';
+                showToast('Order Slip Copied! ♡', 'Open my TikTok profile, tap Message, and paste your order slip.');
+            }
+
             document.getElementById('order-slip-modal').classList.remove('hidden');
-            showToast('Order Slip Copied! ♡', 'Your order slip is copied. Open my Threads profile and paste it into a new message.');
         }
 
         function closeOrderSlipModal() {
